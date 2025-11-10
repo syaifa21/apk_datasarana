@@ -1,0 +1,54 @@
+# pubspec.yaml
+
+name: peh_data_collector
+description: Aplikasi PEH Data Collector (PDC) untuk inventarisasi sarana prasarana.
+publish_to: 'none' # Mencegah publikasi yang tidak disengaja
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  cupertino_icons: ^1.0.2
+
+  # Dependencies untuk Aplikasi PDC (CRUD, Lokasi, Ekspor)
+  sqflite: ^2.3.0 
+  path_provider: ^2.1.1 
+  geolocator: ^10.1.0 
+  camera: ^0.10.5+9 
+  csv: ^5.1.1 
+  permission_handler: ^11.3.1 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  
+  # Package untuk Mengganti Ikon Peluncur Aplikasi
+  flutter_launcher_icons: "^0.13.1" 
+
+# ==========================================================
+# KONFIGURASI FLUTTER ASSET DAN IKON LAUNCHER
+# ==========================================================
+flutter:
+  uses-material-design: true
+
+  # 1. Pendaftaran Folder Aset untuk Ikon Fungsional Kustom
+  assets:
+    - lib/assets/icons/ # Harus ada untuk Image.asset di HomePage
+
+# 2. Konfigurasi Icon Launcher
+flutter_launcher_icons:
+  android: "launcher_icon" 
+  ios: true
+  
+  # Pastikan Logo.png Anda ada di path ini
+  image_path: "android/app/src/main/res/drawable/Logo.png" 
+  
+  min_sdk_android: 21 
+  
+  # Konfigurasi Adaptif Icon
+  adaptive_icon_background: "#FFFFFF" 
+  adaptive_icon_foreground: "android/app/src/main/res/drawable/Logo.png"
